@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= car.name %></title> 
+    <style> 
+      body {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+            background-color: rgb(120, 109, 203);
+            text-align: center;
+            margin: 0;
+            }
+          h1 {
+            color: black;
+          }
+          p {
+            font-size: 20px;
+            color: white;
+          }
+          </style>
+          </head>
+  </head>
+  <body>
+    <h1><%= car.name %></h1>
+    <p>Car Mileage: <%= car.mileage %></p>
+<p>Fuel Type: <%= car.fuelType %></p>
+
+<h2>Interior</h2>
+<ul>
+  <% car.interior.forEach(item => { %>
+    <li><%= item %></li>
+  <% }) %>
+</ul>
+    
+  <% if (car.isReadyToDrive) { %>
+    <p>This car is ready to drive</p>
+  <% } else { %>
+   </p>This car requires repairs</p>
+  <% } %>
+
+    
+ <a href="/cars/">Back to Cars</a>
+<form action="/cars/<%=car._id%>?_method=DELETE" method="POST">
+  <button type="submit">Delete <%= car.name %></button>
+</form>
+
+<a href="/cars/<%= car._id %>/edit">Edit <%= car.name %></a>
+<a href="/cars">Back to Cars</a>
+
+
+ 
+  </body>
+</html>

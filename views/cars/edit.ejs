@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Recipe App</title>
+
+<style> 
+      body {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        height: 100vh;
+        font-family: Arial, sans-serif;
+        background-color: maroon;
+        text-align: center;
+        margin: 0;
+      }
+      h1 {
+        color: black;
+      }
+      p {
+        font-size: 20px;
+        color: white;
+      }
+      a {
+        color: yellow;
+        text-decoration: none;
+        margin: 10px;
+        font-size: 18px;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+    </style>
+
+</head>
+<body>
+  <h1>Edit <%= car.name %></h1>
+
+  <form action="/cars/<%= car._id %>?_method=PUT" method="POST">
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" value="<%= car.name %>" required />
+    <input type="text" name="interior" id="interior" value="<%= car.interior.join(', ') %>" />
+    <input type="text" name="mileage" id="mileage" value="<%= car.mileage %>" />
+    <input type="text" name="color" id="color" value="<%= car.color %>" />
+    <input type="text" name="fuelType" id="fuel type" value="<%= car.fuelType %>"
+    <label for="isReadyToDrive">ReadyToDrive?</label>
+    <input
+      type="checkbox"
+      id="isReadyToDrive"
+      name="isReadyToDrive"
+      <%= car.isReadyToDrive ? "checked" : "" %>
+    />
+
+    <button type="submit">Update Car</button>
+  </form>
+
+  <a href="/cars">Back to Cars</a>
+</body>
+</html>

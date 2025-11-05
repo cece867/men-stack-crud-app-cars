@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Car App</title>
+     
+
+  <style> 
+      body {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+            background-color: navy blue;
+            text-align: center;
+            margin: 0;
+            }
+          h1 {
+            color: black;
+          }
+          p {
+            font-size: 20px;
+            color: white;
+          }
+          </style>
+          </head>
+        
+   
+  <body>
+    <h1>Welcome to the Car app!</h1>
+    <p>An app for collecting or finding your favorite cars.</p>
+    <p>Find your favorite cars here 
+        or share one of your own!</p>
+    <a href="/cars">View All Cars</a><br>
+    <a href="/cars/new">Add New Car</a> 
+    <% if (typeof currentUser !== "undefined") { %>
+      <p>Hello, <%= currentUser %>!</p>
+       <% } %> 
+  </body>
+  
+</html>
